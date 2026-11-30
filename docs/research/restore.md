@@ -27,7 +27,7 @@ Work was split into three trees that live side by side on the box, each an `git 
 | Tree on the box | Branch line (latest) | What it holds |
 |---|---|---|
 | `~/poker-ai-lab-rl` | `holdem-rl` b047c04, then per-slice branches ending in `-rl` (latest `g0b-rl` 9e413f6) | training: `rl/` PPO trainer (torch), `tools/rl_s2.sh`, `t1_run.sh`, `b1_run.sh`, `ckpt/`, `tools/seed_registry.txt` |
-| `~/poker-ai-lab-x2r` (and per-run copies `~/<slice>-run/code-*`) | `holdem-x2r` 8be6e38, then per-slice branches without a suffix (latest `c1v5` 4767f28) | evaluation: arena drivers, judges and readers (`tools/*_drive.sh`, `*_judge.sh`, `*_read.py`), fault-plant runners |
+| `~/poker-ai-lab-x2r` (and per-run copies `~/<slice>-run/code-*`) | `holdem-x2r` 8be6e38, then per-slice branches without a suffix (latest `gp1` 01c5510, from `gp0` e1424cd; v5's gate line `c1v5` 4767f28) | evaluation: arena drivers, judges and readers (`tools/*_drive.sh`, `*_judge.sh`, `*_read.py`), fault-plant runners |
 | run roots `~/<slice>-run/code-root*` | per-slice branches ending in `-root` (latest `c1v5-root` b14b176) | what gets packaged: `rl/` runtime and bot classes, `deploy/` (Dockerfile, build and parity scripts), the pinned model files |
 | `~/poker-ai-lab-league` | `holdem-league` 57a63b8 | the 23-opponent league, candidates, leaderboard (`out/`) |
 
@@ -83,7 +83,7 @@ Not worth copying: model and Hugging Face caches, venvs, `bp-src` (upstream gith
 ## 6. Where the research stands and what is next
 
 v5 (GS50: fb2-900 plus three experts behind an open-set opponent gate) passed the full upload gate (14.51) and is
-uploaded to the account; Season 16 keeps v4 because the swap window closed on 23 Nov. v5 gains only where the gate
+uploaded to the account; Season 16 kept v4 because the swap window closed on 23 Nov. **v5 is the Season 17 entry (entered 2026-11-30 09:25 UTC, Wayne's yes).** v5 gains only where the gate
 routes (bp100 +18.9, `small_ball` +20.1, `chipzen` +5.9) and plays as fb2-900 elsewhere. The open levers, in the
 roadmap's order of evidence:
 
@@ -121,7 +121,13 @@ roadmap's order of evidence:
    `results/gp0-results-20261128.tar.xz` (sha256 eab5a23a...7a43d, paths relative to the box home); a stage interrupted by a recall is rerun with
    `GP0_RESTART=1` (the old directory is moved aside), e.g.
    `cd ~/gp0-run/code && GP0_RESTART=1 setsid -f bash tools/gp0_drive.sh B > ~/gp0-run/driveB.out 2>&1 < /dev/null`.
-8. `origin` (poker-ai-lab) is public: only research and holdem-chipzen go there; code branches with weights and
+8. **Next: GP2** (roadmap "### GP2.", spec 2026-11-30, not started; Wayne 2026-11-30: start in a new session). First step
+   plan review (cap 2); then branch `gp2` from `gp1` 01c5510 (archive only), run dir `~/gp2-run`, seeds 136 to 138
+   `GP2 read`, timing and smokes on 9136. The seed registry on gb10-d ends at 135
+   (`environment/seed_registry.txt` is an older copy). Stage review method and tools: `review/` next to this page.
+   Live replays: 45,037 files in `~/chipzen-replays` on gb10-d (fetch of 2026-11-29 staged in gb10-c
+   `~/chipzen-fetch-20261129/out`).
+9. `origin` (poker-ai-lab) is public: only research and holdem-chipzen go there; code branches with weights and
    `train-essentials` stay on the private archive (Wayne, 2026-11-27).
 
 Process rules that held through the work: a written spec per slice, plan review and outcome verification, fresh
