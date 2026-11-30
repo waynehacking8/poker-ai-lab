@@ -2686,7 +2686,7 @@ GP1 plants on gb10-d.
 
 Tool: holdem-x2r `gp1` 01c5510 `tools/gp1_drive.sh S` on gb10-d, seed 134 (`134 GP1 read`), smoke on 9133. 2026-11-30
 00:33:18 to 03:04:40 UTC: smoke 0.18 h (estimate 2.258 h, times 1.5 = 3.387 h, under the cap of 4), run 00:45:01 to 03:04:38
-(2.33 h, rc 0). 16 workers, 89.0 GiB available, swap 0 throughout (shared device; timings from a shared box). Result
+(2.33 h, rc 0). 16 workers, 89.0 GiB available, swap 0 at both starts, the 1 GiB swap guard not tripped (shared device; timings from a shared box). Result
 `~/gp1-run/stageS/result.json`; all 17 (cell, arm) runs at 600 of 600 matches.
 
 * **Choice:** `gd` -0.2 against `gdw` -5.2 (pooled arm minus off). Upper bound +1.9, at or above 0: no S-STOP.
@@ -2710,6 +2710,8 @@ Tool: holdem-x2r `gp1` 01c5510 `tools/gp1_drive.sh S` on gb10-d, seed 134 (`134 
 * Overrides ending all-in (g1000, `gd`, `gdw`, `gdwo`, oracle): `ext:autodidact_fast` 0.54, 0.39, 0.48, 0.54;
   `small_ball` 0.19, 0.09, 0.17, 0.19, 0.05; `sticky_overbettor` 0.34, 0.23, 0.26, 0.28, 0.24.
 * Seconds per decision: 0.26 to 0.31 for the fitted arms, 0.10 to 0.11 for oracle, 0.007 to 0.014 for off.
+* Hands per win (off, g1000, `gd`, `gdw`, `gdwo`, oracle): `ext:autodidact_fast` 38.7, 32.0, 36.2, 35.9, 34.8;
+  `small_ball` 28.9, 28.7, 28.3, 26.7, 27.0, 27.7; `sticky_overbettor` 16.9, 15.1, 16.3, 16.0, 16.5, 16.6.
 * Reading:
   * Lever D (logs with overbets) works: +7.1 pooled; fold over-prediction drops on every cell (12.2 to 8.2, 15.4 to
     7.7, 32.3 to 10.0).
@@ -2720,3 +2722,7 @@ Tool: holdem-x2r `gp1` 01c5510 `tools/gp1_drive.sh S` on gb10-d, seed 134 (`134 
   `archive.sha256`, `result.json`, `runs.jsonl`, 17 rows, progress, status, estimate, capacity records, `read.out`) and
   its `SHA256SUMS` line. Read back from a fresh clone: `sha256sum -c` passes for the line, the extracted tree and
   `~/gp1-run/stageS` (19 files).
+* Outcome verifier CONFIRMED (2026-11-30): the read replayed byte-identical from `~/gp1-run/code` (= `gp1` 01c5510, 511
+  files); choice, S-STOP and CEILING recomputed from the rows by an independent script (n 600 per cell, gains and SEs equal
+  within 1e-9); 17 runs 600 of 600 at seed 134; every number here rechecked; archive 167444e add-only, read back.
+  Applied: hands per win added, swap wording, restore.md check command.
