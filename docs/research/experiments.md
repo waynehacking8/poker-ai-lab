@@ -2726,3 +2726,51 @@ Tool: holdem-x2r `gp1` 01c5510 `tools/gp1_drive.sh S` on gb10-d, seed 134 (`134 
   files); choice, S-STOP and CEILING recomputed from the rows by an independent script (n 600 per cell, gains and SEs equal
   within 1e-9); 17 runs 600 of 600 at seed 134; every number here rechecked; archive 167444e add-only, read back.
   Applied: hands per win added, swap wording, restore.md check command.
+
+### 14.62 GP1 Stage B: NO-CARRY with MODEL-LOSS, no GUARD FAIL; `gd` loses -4.3 to the plain base on the gain cells and -7.2 to the cold-start x3; GP1's row closes the per-name net
+
+Tool: holdem-x2r `gp1` 01c5510 `tools/gp1_drive.sh B` on gb10-d, seed 135 (`135 GP1 read`), smoke on 9133, chosen `gd`
+(14.61). 2026-11-30 03:13:24 to 10:39:25 UTC: smoke 03:13:54 to 03:29:37 (estimate 5.183 h, times 1.5 = 7.774 h, under
+the cap of 12), run 03:30:08 to 10:39:21 (7.15 h, rc 0). 16 workers, bp100 at 3, swap 0 at both starts, the 1 GiB swap
+guard not tripped (shared device; timings from a shared box). Result `~/gp1-run/stageB/result.json`; all 17 (cell, arm)
+runs at their full count (1,000 on gain cells, 600 on guard cells); bp100 not dropped.
+
+* **Lines:** CARRIES no: `gd` minus off on the gain pool **-4.3 [-6.2, -2.3]** (NO-CARRY). MODEL-ADDS no: `gd` minus x3
+  **-7.2 [-9.2, -5.2]**. GUARD FAIL none. MODEL-LOSS yes: oracle minus `gd` on the rule cells **+4.6 [+2.6, +6.6]**.
+* **Outcome (`gp1_read.py outcome`, D JUDGED, S PASS, CEILING not held):** lever M has failed twice in a row (14.59,
+  GP1): per-name nets leave the candidate path. Next is the safety blend on the cold-start arm x3, then Path A with the
+  cold-start model if it holds. Added note (CEILING not held): the per-name net is closed at 1,000 matches; no further
+  GPU on it.
+* Paired differences, match-win points, 95%:
+
+| cell | x3 - off | `gd` - off | `gd` - x3 | oracle - off | oracle - `gd` |
+|---|---|---|---|---|---|
+| `ext:ashwing` | +5.8 [+3.1, +8.5] | -2.3 [-5.7, +1.1] | -8.1 [-11.4, -4.8] | | |
+| `ext:autodidact_fast` | +0.2 [-2.5, +2.9] | -6.1 [-9.4, -2.8] | -6.3 [-9.7, -2.9] | | |
+| bp100 | +2.8 [-0.4, +6.0] | -4.4 [-7.9, -0.9] | -7.2 [-10.8, -3.6] | | |
+| `ext:wolf` | | +3.3 [+1.7, +5.0] | | | |
+| `small_ball` | | +2.7 [-1.0, +6.4] | | +10.7 [+7.2, +14.1] | +8.0 [+4.6, +11.4] |
+| `sticky_overbettor` | | +3.3 [+0.8, +5.9] | | +4.5 [+2.2, +6.8] | +1.2 [-1.0, +3.4] |
+
+* x3 minus off, gain pool (reported, not a line): +2.9 [+1.3, +4.6] (14.59: +2.1).
+* `gd` play-time fold calibration, predicted minus actual in points, by size bucket (to 1 pot, 1 to 3, over 3):
+  `ext:ashwing` +2.1, +2.9, +8.3; `ext:autodidact_fast` +4.8, -0.8, +6.9; bp100 +2.4, +4.4, +6.8; `ext:wolf` +2.4,
+  +0.4, +7.1; `small_ball` +0.7, +1.0, +8.9; `sticky_overbettor` -7.8, +11.1, +9.3.
+* Overrides ending all-in, x3 and `gd`: `ext:ashwing` 0.11, 0.30; `ext:autodidact_fast` 0.12, 0.38; bp100 0.10, 0.44;
+  guard cells `gd` 0.25 (`ext:wolf`), 0.11 (`small_ball`, oracle 0.05), 0.23 (`sticky_overbettor`, oracle 0.24).
+* Hands per win (off, x3, `gd`; oracle): `ext:ashwing` 39.7, 40.0, 37.6; `ext:autodidact_fast` 40.0, 39.9, 38.0; bp100
+  44.8, 46.3, 40.7; `ext:wolf` off 20.0, `gd` 13.0; `small_ball` 29.1, `gd` 28.1, oracle 27.6; `sticky_overbettor` 17.2,
+  `gd` 16.1, oracle 16.4.
+* Seconds per decision, `gd`: 0.22 (bp100) to 0.31; x3 0.19 to 0.28; oracle 0.10 to 0.11; off 0.0065 to 0.016.
+* Overrides by kind per arm and cell: `result.json` `reported.<cell>.overrides`.
+* Reading:
+  * On the guard cells `gd` reads +3.3, +2.7, +3.3 (GP0's g1000 read -8.2 on `sticky_overbettor`, a GUARD FAIL, on
+    another seed). On the gain cells it loses to both the base and x3.
+  * On the gain cells `gd` still over-predicts folds facing over 3 pots (+6.8 to +8.3) and ends 0.30 to 0.44 of its
+    overrides all-in, against x3's 0.10 to 0.12 (co-occurring; not tested as a cause).
+  * MODEL-LOSS stays: the true model gains +8.0 over `gd` on `small_ball`.
+* Archive: `train-essentials` a4ad36c adds `gp1/gp1-stageB-20261130.tar.xz` (57.7 KB, sha256 5b6f878b...c405; 26 paths:
+  `archive.sha256`, `result.json`, `runs.jsonl`, 17 rows, progress, status, estimate, capacity records, `read.out`) and
+  its `SHA256SUMS` line (add-only against 167444e). Read back from a fresh clone: the three `gp1` lines pass `sha256sum
+  -c`; the restore.md steps run verbatim (untar, then `sha256sum -c archive.sha256` from `gp1-run/stageB`) pass 19 of 19;
+  `result.json` equals the box's; `~/gp1-run/stageB` passes too.
