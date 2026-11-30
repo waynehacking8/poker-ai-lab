@@ -2613,3 +2613,57 @@ the smoke's 6.8 estimate and the 28-hour cap; x3/bp100 alone took 2.1 hours agai
   +25.6 (`sticky_overbettor`), +14.1 (`small_ball`) and +8.4 (`ext:autodidact_fast`), so the loss is the model's
   extrapolation, not the harness. Wording corrections applied (fits time, memory after the fits, x3's top override, the
   size-100 sentence).
+
+### 14.60 GP1 Stage D: D JUDGED; field-faithful fitting logs at q_post 0.024 and q_pre 0.045 put 182 overbets per 1,000 into the logs, and the unweighted fit `gd` has the smallest held-out overbet error
+
+Tool: holdem-x2r `gp1` 01c5510 `tools/gp1_drive.sh D` on gb10-d, 2026-11-29 23:39:55 to 2026-11-30 00:15:05 UTC (run rc 0,
+0.59 box-hours against the cap of 1 and the spec's 0.4), from `~/gp1-run/code` (a `git -c core.autocrlf=false archive` of
+01c5510); result `~/gp1-run/stageD/result.json`, records `rates.json`, `coverage.json`, `offline.json`, a completeness
+record per log, fits `fits/<bot>/{g1000,gd,gdw,gdwo}/model.npz`. Seeds: 133 (`133 GP1 read`, registered with 134 and 135
+by the driver after copying the registry to `~/gp1-run/seed_registry.pre-gp1`); the calibration on 9133 (absent from the
+registry). Capacity at the run: 88.8 GiB available, swap 0, 16 workers, bp100 at 3 (shared device; timings from a shared
+box). The 18 fits and the offline table ran under `flock /tmp/gpu-job.lock` in 893 GPU seconds against the 1-hour GPU cap;
+the page-cache drop was refused (no passwordless sudo on gb10-d) and logged before and after. Base fits matched their full
+hashes; GP0's six g1000 npz were copied and matched their prefixes. Build: plan reviews 1 and 2 REVISE (revision 2 at the
+cap), build verifiers 1 and 2 REFUTED on test gaps only, both fixed (verifier 2's at the cap, first-hand: a TERM trap that
+reaps the stage, a launch refusal while an earlier driver's body lives, bp100 workers 1 to 3); 206 tests and 131 of 131
+GP1 plants on gb10-d.
+
+* Completeness: all 12 calibration logs (240 each) and all six seed-133 logs (2,400 each) whole on the first pass, no
+  regeneration pass, `n_errors` 0 in every `summary.json`, whose rates equal `rates.json`. bp100 not dropped.
+* Rates (per 1,000 kept matches, 1,200 pooled per point): c0 post 0, pre 274.2; c post 320.0, pre 639.2; q_post =
+  0.05 (155 - 0) / 320.0 = 0.024, q_pre = 0.05 (606 - 274.2) / (639.2 - 274.2) = 0.045. Neither at the cap.
+* Coverage (12,000 kept matches): postflop facing more than 3 pots **182.0 per 1,000** (band 65 to 262: in), preflop 637.8
+  beside the target 606. Per bot, postflop and preflop per 1,000 and the fit-split postflop count: `ext:ashwing` 334.5,
+  911.0, 303; `ext:autodidact_fast` 254.5, 814.0, 232; bp100 239.0, 856.0, 225; `ext:wolf` 156.0, 391.5, 143;
+  `small_ball` 78.0, 531.0, 78; `sticky_overbettor` 30.0, 323.0, **23 (thin)**. GP0's logs had 0 postflop.
+* Offline table, predicted minus actual fold rate in points at spots facing more than 3 pots (reported, no line); held-out
+  field set (k at or above 1,200), postflop, with spots:
+
+| cell | spots | g1000 | gd | gdw | gdwo |
+|---|---|---|---|---|---|
+| `ext:ashwing` | 331 | +0.8 | +4.0 | +8.6 | +8.4 |
+| `ext:autodidact_fast` | 246 | +7.9 | +5.0 | +8.1 | +8.2 |
+| bp100 | 227 | +11.5 | +9.9 | +13.8 | +10.7 |
+| `ext:wolf` | 153 | +11.7 | -2.9 | -0.1 | -2.0 |
+| `small_ball` | 71 | +16.7 | +8.6 | +12.2 | +11.4 |
+| `sticky_overbettor` | 29 | +42.9 | +21.0 | +23.6 | +22.3 |
+| spot-weighted mean | 1,057 | +8.6 | +5.3 | +9.0 | +7.9 |
+
+* The other three views, spot-weighted mean error and mean absolute error by arm g1000, gd, gdw, gdwo: held-out field
+  preflop (3,907 spots) +5.0/6.9, +1.1/1.5, +3.9/4.5, +3.4/3.6; held-out own set postflop (1,605) +9.7/11.6, +4.4/4.5,
+  +7.8/7.8, +3.9/4.5; held-out own set preflop (519) -2.6/7.0, -3.3/4.2, +1.6/3.9, +2.5/4.4. g1000's worst cells are
+  `ext:wolf` own postflop +33.8 and `sticky_overbettor` field postflop +42.9; `gd` brings them to +5.8 and +21.0.
+* Reading: the wrapper does what the spec asked. The logs now hold the archive's overbet rate, and the fits trained on
+  them over-predict overbet folds less than g1000 on every view (field postflop mean +5.3 for `gd` against +8.6). The
+  stake weighting does not help offline: `gdw` is as far off as g1000 on the field postflop view (+9.0); why the weights
+  push the fold rate up is not measured here.
+  `sticky_overbettor` stays the weak cell: 23 fit-split spots, and still +21 to +24 off on its 29 field spots. The
+  own-policy matches (`gdwo`) help on the own held-out set only, which is the set they resemble. None of this is a line;
+  Stage S judges the arms in play on seed 134.
+* Archive: `train-essentials` 85af4b6 adds `gp1/gp1-stageD-20261130.tar.xz` (28.4 MB, sha256 f6160c00...7b08, 14,455
+  paths relative to the box home: the six seed-133 logs without `true_cards.jsonl`, the calibration completeness records,
+  the 18 npz (g1000's six stay on GP0's archive, named by hash in `fits/g1000.sha256.json`), `rates.json`, `coverage.json`, `offline.json`, `result.json`, `archive.sha256`, the progress, status,
+  capacity and fits logs, and the registry copy) and its line in `SHA256SUMS`. Read back from a fresh clone: the
+  `SHA256SUMS` line passes `sha256sum -c`, and the extracted tree and `~/gp1-run/stageD` both pass `sha256sum -c
+  archive.sha256` (14,447 files).
