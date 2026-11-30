@@ -121,7 +121,7 @@ roadmap's order of evidence:
    `results/gp0-results-20261128.tar.xz` (sha256 eab5a23a...7a43d, paths relative to the box home); a stage interrupted by a recall is rerun with
    `GP0_RESTART=1` (the old directory is moved aside), e.g.
    `cd ~/gp0-run/code && GP0_RESTART=1 setsid -f bash tools/gp0_drive.sh B > ~/gp0-run/driveB.out 2>&1 < /dev/null`.
-8. **Next: GP2** (roadmap "### GP2.", spec 2026-11-30, not started; Wayne 2026-11-30: start in a new session). First step
+8. **Research stopped by Wayne (2026-11-30 13:29 UTC).** To resume, the next slice would be **GP2** (roadmap "### GP2.", spec 2026-11-30, never started). First step
    plan review (cap 2); then branch `gp2` from `gp1` 01c5510 (archive only), run dir `~/gp2-run`, seeds 136 to 138
    `GP2 read`, timing and smokes on 9136. The seed registry on gb10-d ends at 135
    (`environment/seed_registry.txt` is an older copy). Stage review method and tools: `review/` next to this page.
