@@ -2614,7 +2614,7 @@ the smoke's 6.8 estimate and the 28-hour cap; x3/bp100 alone took 2.1 hours agai
   extrapolation, not the harness. Wording corrections applied (fits time, memory after the fits, x3's top override, the
   size-100 sentence).
 
-### 14.60 GP1 Stage D: D JUDGED; field-faithful fitting logs at q_post 0.024 and q_pre 0.045 put 182 overbets per 1,000 into the logs, and the unweighted fit `gd` has the smallest held-out overbet error
+### 14.60 GP1 Stage D: D JUDGED; field-faithful fitting logs at q_post 0.024 and q_pre 0.045 put 182 overbets per 1,000 into the logs, and of the arms that can be chosen the unweighted fit `gd` has the smallest held-out overbet error
 
 Tool: holdem-x2r `gp1` 01c5510 `tools/gp1_drive.sh D` on gb10-d, 2026-11-29 23:39:55 to 2026-11-30 00:15:05 UTC (run rc 0,
 0.59 box-hours against the cap of 1 and the spec's 0.4), from `~/gp1-run/code` (a `git -c core.autocrlf=false archive` of
@@ -2654,12 +2654,15 @@ GP1 plants on gb10-d.
   preflop (3,907 spots) +5.0/6.9, +1.1/1.5, +3.9/4.5, +3.4/3.6; held-out own set postflop (1,605) +9.7/11.6, +4.4/4.5,
   +7.8/7.8, +3.9/4.5; held-out own set preflop (519) -2.6/7.0, -3.3/4.2, +1.6/3.9, +2.5/4.4. g1000's worst cells are
   `ext:wolf` own postflop +33.8 and `sticky_overbettor` field postflop +42.9; `gd` brings them to +5.8 and +21.0.
-* Reading: the wrapper does what the spec asked. The logs now hold the archive's overbet rate, and the fits trained on
-  them over-predict overbet folds less than g1000 on every view (field postflop mean +5.3 for `gd` against +8.6). The
-  stake weighting does not help offline: `gdw` is as far off as g1000 on the field postflop view (+9.0); why the weights
-  push the fold rate up is not measured here.
-  `sticky_overbettor` stays the weak cell: 23 fit-split spots, and still +21 to +24 off on its 29 field spots. The
-  own-policy matches (`gdwo`) help on the own held-out set only, which is the set they resemble. None of this is a line;
+* Reading: the wrapper does what the spec asked. The logs are inside the archive's band (182 against 155 per 1,000;
+  the two calibration points predicted 153.6, so the count is not linear in the rate, as the spec listed unverified).
+  `gd` has a smaller mean absolute error than g1000 on every view (field postflop 6.1 against 8.6, field preflop 1.5
+  against 6.9, own postflop 4.5 against 11.6, own preflop 4.2 against 7.0). The stake weighting does not help on three
+  of four views: `gdw` is as far off as g1000 on the field postflop view (+9.0), though it has the lowest own preflop
+  error of all arms (3.9); why the weights push the fold rate up is not measured here.
+  `sticky_overbettor` stays the weak cell: 23 fit-split spots, and still +21 to +24 off on its 29 field spots. Against
+  `gdw`, adding the own-policy matches (`gdwo`) lowers the own postflop error most (mean absolute 7.8 to 4.5) and the
+  field errors a little; against `gd` they help only on own postflop, and marginally (4.46 against 4.54). None of this is a line;
   Stage S judges the arms in play on seed 134.
 * Archive: `train-essentials` 85af4b6 adds `gp1/gp1-stageD-20261130.tar.xz` (28.4 MB, sha256 f6160c00...7b08, 14,455
   paths relative to the box home: the six seed-133 logs without `true_cards.jsonl`, the calibration completeness records,
@@ -2667,3 +2670,14 @@ GP1 plants on gb10-d.
   capacity and fits logs, and the registry copy) and its line in `SHA256SUMS`. Read back from a fresh clone: the
   `SHA256SUMS` line passes `sha256sum -c`, and the extracted tree and `~/gp1-run/stageD` both pass `sha256sum -c
   archive.sha256` (14,447 files).
+* Outcome verifier CONFIRMED (2026-11-30): the code in `~/gp1-run/code` equals 01c5510 file by file; completeness
+  recounted from the match files (id, heroes, seat for every k of all 18 logs); c0, c and both rates recounted with an
+  independent spot parser; 286 kept `small_ball` matches replayed with `play_one` at (0.024, 0.045) byte-identical to
+  the logs, while a rate 0.001 off on either street changed 2 to 4 files; the own-policy matches unwrapped at every
+  rate; coverage, the thin mark and GP0's 0 postflop recounted; the npz `fit_k` and `calib_k` exactly the spec's k sets,
+  losses and folds as specified, base fits by full hash; the offline step rerun on the GPU equal in all 96 cells, its
+  actual side recomputed; every npz hash, the six g1000 copies, and the archive read-back (85af4b6 adds one file and one
+  `SHA256SUMS` line) checked. Wording corrections applied (the heading, the band sentence, the views sentence, the
+  `gdwo` sentence). Advisory: the calibration match files are not archived (the spec asks for their records only), and
+  the spec's "Preflop the logs hold 91 to 223 per 1,000" disagrees with the verifier's count over GP0's g1000 fitting
+  matches (290, 223, 490, 91, 198, 176 by bot), which does not change any GP1 rule.
