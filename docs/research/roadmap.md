@@ -1651,6 +1651,9 @@ entry. No new per-opponent expert.
 
 ### GP1. Does the fitted model carry the lookahead once its fitting logs show the large raises the arena shows? (spec, 2026-11-28; a measurement, nothing reaches the bot; the roadmap agent after GP0; revision 1 after plan review 1, revision 2 first-hand after plan review 2)
 
+* **Status: done 2026-11-30.** D JUDGED (14.60), S PASS with `gd` (14.61), B NO-CARRY with MODEL-LOSS, no GUARD FAIL
+  (14.62). Outcome row: per-name nets leave the candidate path; next the safety blend on the cold-start arm x3.
+
 * **Why:** GP0 read A-HIGH, NO-CARRY, MODEL-LOSS (14.58, 14.59). The procedure gains with the true model and loses with the fitted one, and the table's row is Path C (not the safety blend: the table sends GUARD FAIL to the blend only with CARRIES, and there is no gain yet to protect). Three things in GP0's own records name the lever:
   1. **The loss is all-in raises the model wrongly expects to work.** g1000's overrides end in an all-in on 5,003 of 9,645 (`ext:autodidact_fast`), 2,101 of 4,638 (bp100) and 1,985 of 7,234 (`ext:ashwing`), at a median of 20 to 21 times the pot. The oracle arm shoves on 114 of 2,318 overrides (`small_ball`) and x3 on 610 to 695. A 20-pot shove with 25% equity when called breaks even near a 91% fold rate (chip arithmetic, not match value). The net predicted 94.7% on `ext:autodidact_fast` and got 82.3%.
   2. **The fitting logs never show what the arena shows.** After the own-policy drop, GP0's logs hold 0 postflop spots facing a bet over 3 times the pot. The archive holds 155 per 1,000 player-matches (5,031 of 475,102 postflop faced bets, fold rate 54.7%), with quartiles 65, 124 and 262 per 1,000 matches over the 30 names with 100 or more matches. Preflop the logs hold 91 to 223 per 1,000 matches, all from `heur_102b05e`; the archive holds 606. The lab's hero mix was a poor copy of the field on exactly the action the lookahead leans on.

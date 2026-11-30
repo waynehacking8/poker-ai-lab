@@ -2733,7 +2733,9 @@ Tool: holdem-x2r `gp1` 01c5510 `tools/gp1_drive.sh B` on gb10-d, seed 135 (`135 
 (14.61). 2026-11-30 03:13:24 to 10:39:25 UTC: smoke 03:13:54 to 03:29:37 (estimate 5.183 h, times 1.5 = 7.774 h, under
 the cap of 12), run 03:30:08 to 10:39:21 (7.15 h, rc 0). 16 workers, bp100 at 3, swap 0 at both starts, the 1 GiB swap
 guard not tripped (shared device; timings from a shared box). Result `~/gp1-run/stageB/result.json`; all 17 (cell, arm)
-runs at their full count (1,000 on gain cells, 600 on guard cells); bp100 not dropped.
+runs at their full count (1,000 on gain cells, 600 on guard cells); bp100 not dropped. bp100 took 3.9 of the 7.15 h:
+x3/bp100 2.11 h (estimate 1.48), `gd`/bp100 1.77 h (estimate 0.88), 1.4 to 2.0x the smoke
+estimate; size bp100 runs with a factor of 2, not 1.5.
 
 * **Lines:** CARRIES no: `gd` minus off on the gain pool **-4.3 [-6.2, -2.3]** (NO-CARRY). MODEL-ADDS no: `gd` minus x3
   **-7.2 [-9.2, -5.2]**. GUARD FAIL none. MODEL-LOSS yes: oracle minus `gd` on the rule cells **+4.6 [+2.6, +6.6]**.
@@ -2741,6 +2743,10 @@ runs at their full count (1,000 on gain cells, 600 on guard cells); bp100 not dr
   GP1): per-name nets leave the candidate path. Next is the safety blend on the cold-start arm x3, then Path A with the
   cold-start model if it holds. Added note (CEILING not held): the per-name net is closed at 1,000 matches; no further
   GPU on it.
+* **x3 going into the next slice:** gain pool +2.9 [+1.3, +4.6] here, lower bound under the +2.0 CARRIES bar (a MID
+  by that line); carried by `ext:ashwing` +5.8 (`ext:autodidact_fast` +0.2, bp100 +2.8 [-0.4, +6.0]). x3 was not run on
+  the guard cells in GP1; its only guard reads are 14.59's (seed 131): `sticky_overbettor` -4.5 [-8.1, -0.9],
+  `small_ball` -2.7 [-6.2, +0.9], `ext:wolf` +0.7 [-1.0, +2.3]. The next spec states its pass bar and re-reads those cells.
 * Paired differences, match-win points, 95%:
 
 | cell | x3 - off | `gd` - off | `gd` - x3 | oracle - off | oracle - `gd` |
@@ -2753,7 +2759,7 @@ runs at their full count (1,000 on gain cells, 600 on guard cells); bp100 not dr
 | `sticky_overbettor` | | +3.3 [+0.8, +5.9] | | +4.5 [+2.2, +6.8] | +1.2 [-1.0, +3.4] |
 
 * x3 minus off, gain pool (reported, not a line): +2.9 [+1.3, +4.6] (14.59: +2.1).
-* `gd` play-time fold calibration, predicted minus actual in points, by size bucket (to 1 pot, 1 to 3, over 3):
+* `gd` play-time fold calibration, predicted minus actual in points, by size bucket (bet over the pot before it: under 0.8, 0.8 to 3, over 3):
   `ext:ashwing` +2.1, +2.9, +8.3; `ext:autodidact_fast` +4.8, -0.8, +6.9; bp100 +2.4, +4.4, +6.8; `ext:wolf` +2.4,
   +0.4, +7.1; `small_ball` +0.7, +1.0, +8.9; `sticky_overbettor` -7.8, +11.1, +9.3.
 * Overrides ending all-in, x3 and `gd`: `ext:ashwing` 0.11, 0.30; `ext:autodidact_fast` 0.12, 0.38; bp100 0.10, 0.44;
@@ -2766,11 +2772,24 @@ runs at their full count (1,000 on gain cells, 600 on guard cells); bp100 not dr
 * Reading:
   * On the guard cells `gd` reads +3.3, +2.7, +3.3 (GP0's g1000 read -8.2 on `sticky_overbettor`, a GUARD FAIL, on
     another seed). On the gain cells it loses to both the base and x3.
-  * On the gain cells `gd` still over-predicts folds facing over 3 pots (+6.8 to +8.3) and ends 0.30 to 0.44 of its
+  * On the gain cells `gd` over-predicts folds facing over 3 pots (+6.8 to +8.3) and ends 0.30 to 0.44 of its
     overrides all-in, against x3's 0.10 to 0.12 (co-occurring; not tested as a cause).
   * MODEL-LOSS stays: the true model gains +8.0 over `gd` on `small_ball`.
+  * Scope of "closed": field-faithful logs, with and without stake weights, 1,000 matches per name, one read seed.
+    Model capacity and a size-bucketed fold bias were excluded from GP1 and are untested. With coverage up from 0 to
+    182 overbets per 1,000 matches, the over-3-pot fold error on the gain cells is +6.8 to +8.3 (play time), and the all-in
+    share of overrides barely moved on `ext:ashwing` (GP0's g1000 0.27, `gd` 0.30) or bp100 (0.45, 0.44);
+    `ext:autodidact_fast` 0.52 to 0.38 (GP0 counts from the GP1 spec, seed 131).
+  * No GUARD FAIL is one seed, not a fix: `sticky_overbettor`'s fit logs held 23 fit-split spots (14.60), `gd`'s
+    calibration there is -7.8, +11.1, +9.3, and oracle minus `gd` is +1.2 [-1.0, +3.4].
+  * `gd` matches are shorter: decisions `ext:ashwing` 105,250 against off 135,654 (1,000 matches); `ext:wolf` 15,626
+    against 25,619 (600 matches; hands per win 13.0 against 20.0).
 * Archive: `train-essentials` a4ad36c adds `gp1/gp1-stageB-20261130.tar.xz` (57.7 KB, sha256 5b6f878b...c405; 26 paths:
   `archive.sha256`, `result.json`, `runs.jsonl`, 17 rows, progress, status, estimate, capacity records, `read.out`) and
   its `SHA256SUMS` line (add-only against 167444e). Read back from a fresh clone: the three `gp1` lines pass `sha256sum
   -c`; the restore.md steps run verbatim (untar, then `sha256sum -c archive.sha256` from `gp1-run/stageB`) pass 19 of 19;
   `result.json` equals the box's; `~/gp1-run/stageB` passes too.
+* Review (2026-11-30): self-check (numbers generated from the stage files, restore steps run verbatim, spec list);
+  evidence verifier CONFIRMED (read replayed byte-identical; lines, pools and the x3 pool recomputed from the rows by an
+  independent script; 17 runs full; archive a4ad36c add-only, 19 of 19); omissions reader GAP, applied: the x3 bullet,
+  the scope of "closed", the `sticky_overbettor` caution, bp100 cost, match length; bucket label corrected.
