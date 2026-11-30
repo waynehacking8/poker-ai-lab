@@ -4,11 +4,11 @@ Set 2026-11-22. Wayne's goal: the long-term strongest bot, a "future king". The 
 not matter. The Season 16 entry is `poker-ai-lab-v4` (rl-fb2-900 plus the all-in answer of S0, image sha256
 0291ee39...) since 2026-11-22 18:45 UTC, Wayne approved. `poker-ai-lab-v3` (rl-fb2-900) stays uploaded.
 v5 (GS50, 14.51) passed the full upload gate on 2026-11-27 and is uploaded as `poker-ai-lab-v5`; the Season 16
-swap window had closed, so v4 stays entered. To continue on a new machine, read `restore.md` first.
+swap window had closed, so v4 stayed entered. **Season 17 entry: `poker-ai-lab-v5`, since 2026-11-30 09:25 UTC (Wayne's yes).** To continue on a new machine, read `restore.md` first.
 
-## Where we are (2026-11-30 10:53 UTC)
+## Where we are (2026-11-30 11:25 UTC)
 
-**Redirect (Wayne, 2026-11-27 08:23 UTC):** the known-opponent expert line (G0 to V6b) stops; it is not a global solution. The roadmap agent's plan is "### Global path" and its first slice "### GP0." (a measurement: the lookahead's ceiling where the base is weak, whether a model fitted only on arena-visible logs carries it on real code, and the sturdier base on the aggressor styles). V6b is parked (its Status line). **GP0 Stage 0 (14.57): BASE-FLAT**, S2 it1800 minus fb2-900 on `small_ball` -0.9 [-2.9, +1.1], pooled over four aggressor cells -1.25 [-2.12, -0.38]; the base stays last. **GP0 Stage A (14.58): A-HIGH**, the true-model lookahead at N = 128 gains +15.1 [+12.3, +17.9] on `small_ball` (K 4.68 by the cap rule). **GP0 Stage B (14.59): NO-CARRY with MODEL-LOSS**, the lookahead with a model fitted on 1,000 arena-visible matches loses to the plain base on the gain cells, -6.6 [-8.6, -4.6] pooled, while the true model on the rule cells is +11.2 [+8.6, +13.8] above it; GUARD FAIL on `sticky_overbettor` (-8.2). The fitted net over-predicts folds to overbets by 12 to 40 points on four of six cells. **GP0's outcome row: Path C, model work on the GPU, judged by Stage B again on fresh seeds.** Next is "### GP1." (spec 2026-11-28; revision 2 after plan reviews 1 and 2, the second fixed first-hand at the cap; built on `gp1` 01c5510 after two build verifiers, the second fixed first-hand at the cap): the same fit on fitting logs whose heroes raise large at the archive's rates (155 postflop and 606 preflop spots per 1,000 matches, against 0 and about 170 in GP0's logs), with and without the stake-weighted loss, screened on seed 134 and read by Stage B on seed 135. If it fails, per-name nets leave the candidate path and the safety blend on the cold-start arm is next. **GP1 Stage D (14.60): D JUDGED**, q_post 0.024 and q_pre 0.045 from the intercept-corrected calibration; the logs hold 182 postflop overbets per 1,000 kept matches (band 65 to 262; GP0's held 0); all 18 logs whole, `sticky_overbettor` thin (23 fit-split spots); on the held-out field set the fold error at overbets is +5.3 points for `gd`, +9.0 for `gdw`, +8.6 for g1000 (spot-weighted, no line). **GP1 Stage S (14.61): S PASS, `gd` chosen**; `gd` minus off pooled -0.2 [-2.3, +1.9] (+6.7 `small_ball`, -8.0 `ext:autodidact_fast`); `gd` minus g1000 +7.1 [+4.8, +9.4]; stake weights hurt (`gdw` minus `gd` -5.1); CEILING not held (`gdwo` minus off -6.7); outcome verifier CONFIRMED. **GP1 Stage B (14.62): NO-CARRY with MODEL-LOSS, no GUARD FAIL**; `gd` minus off on the gain pool -4.3 [-6.2, -2.3], `gd` minus x3 -7.2 [-9.2, -5.2], oracle minus `gd` +4.6 [+2.6, +6.6]; x3 minus off +2.9 [+1.3, +4.6] (reported). **GP1's outcome row:** lever M failed twice (14.59, GP1); per-name nets leave the candidate path, closed at 1,000 matches (CEILING not held). Next: the safety blend on the cold-start arm x3, then Path A with the cold-start model if it holds (spec from the roadmap agent). **Spec after GP1 must include (Wayne, 2026-11-30):** (1) runtime first: verify sandbox limits (CPU, memory, time per decision, compiled extensions), time the lookahead at them, target about 100x of 0.2 s (distillation or selective search; judge the distilled bot itself); (2) property tests from fixed bugs and implicit invariants, randomized counterexample search, no proofs; (3) main-line removal list, removed only on Wayne's yes, archive kept.
+**Redirect (Wayne, 2026-11-27 08:23 UTC):** the known-opponent expert line (G0 to V6b) stops; it is not a global solution. The roadmap agent's plan is "### Global path" and its first slice "### GP0." (a measurement: the lookahead's ceiling where the base is weak, whether a model fitted only on arena-visible logs carries it on real code, and the sturdier base on the aggressor styles). V6b is parked (its Status line). **GP0 Stage 0 (14.57): BASE-FLAT**, S2 it1800 minus fb2-900 on `small_ball` -0.9 [-2.9, +1.1], pooled over four aggressor cells -1.25 [-2.12, -0.38]; the base stays last. **GP0 Stage A (14.58): A-HIGH**, the true-model lookahead at N = 128 gains +15.1 [+12.3, +17.9] on `small_ball` (K 4.68 by the cap rule). **GP0 Stage B (14.59): NO-CARRY with MODEL-LOSS**, the lookahead with a model fitted on 1,000 arena-visible matches loses to the plain base on the gain cells, -6.6 [-8.6, -4.6] pooled, while the true model on the rule cells is +11.2 [+8.6, +13.8] above it; GUARD FAIL on `sticky_overbettor` (-8.2). The fitted net over-predicts folds to overbets by 12 to 40 points on four of six cells. **GP0's outcome row: Path C, model work on the GPU, judged by Stage B again on fresh seeds.** Next is "### GP1." (spec 2026-11-28; revision 2 after plan reviews 1 and 2, the second fixed first-hand at the cap; built on `gp1` 01c5510 after two build verifiers, the second fixed first-hand at the cap): the same fit on fitting logs whose heroes raise large at the archive's rates (155 postflop and 606 preflop spots per 1,000 matches, against 0 and about 170 in GP0's logs), with and without the stake-weighted loss, screened on seed 134 and read by Stage B on seed 135. If it fails, per-name nets leave the candidate path and the safety blend on the cold-start arm is next. **GP1 Stage D (14.60): D JUDGED**, q_post 0.024 and q_pre 0.045 from the intercept-corrected calibration; the logs hold 182 postflop overbets per 1,000 kept matches (band 65 to 262; GP0's held 0); all 18 logs whole, `sticky_overbettor` thin (23 fit-split spots); on the held-out field set the fold error at overbets is +5.3 points for `gd`, +9.0 for `gdw`, +8.6 for g1000 (spot-weighted, no line). **GP1 Stage S (14.61): S PASS, `gd` chosen**; `gd` minus off pooled -0.2 [-2.3, +1.9] (+6.7 `small_ball`, -8.0 `ext:autodidact_fast`); `gd` minus g1000 +7.1 [+4.8, +9.4]; stake weights hurt (`gdw` minus `gd` -5.1); CEILING not held (`gdwo` minus off -6.7); outcome verifier CONFIRMED. **GP1 Stage B (14.62): NO-CARRY with MODEL-LOSS, no GUARD FAIL**; `gd` minus off on the gain pool -4.3 [-6.2, -2.3], `gd` minus x3 -7.2 [-9.2, -5.2], oracle minus `gd` +4.6 [+2.6, +6.6]; x3 minus off +2.9 [+1.3, +4.6] (reported). **GP1's outcome row:** lever M failed twice (14.59, GP1); per-name nets leave the candidate path, closed at 1,000 matches (CEILING not held). Next: **"### GP2."** (spec 2026-11-30): Stage R (hosted limits, x3 timed under them) and P first, then a safety-blend screen and read on x3, then a fast form (target about 100x) judged as itself; Part T property tests, Part X removal list (Wayne's three items). Plan review next. **Spec after GP1 must include (Wayne, 2026-11-30):** (1) runtime first: verify sandbox limits (CPU, memory, time per decision, compiled extensions), time the lookahead at them, target about 100x of 0.2 s (distillation or selective search; judge the distilled bot itself); (2) property tests from fixed bugs and implicit invariants, randomized counterexample search, no proofs; (3) main-line removal list, removed only on Wayne's yes, archive kept.
 
 
 The bot is three parts (Wayne, 2026-11-21): an opponent model, a decision procedure that maximizes the match
@@ -1775,6 +1775,181 @@ entry. No new per-opponent expert.
   * Whether one rate per street is faithful enough when names differ fourfold in the archive (Blueprint 277 per 1,000, Chatterbox 39). One rate keeps the pipeline name-agnostic; the per-bot counts are reported so a later slice can see it.
 * **Open calls settled by the roadmap agent:** S-STOP is a screen that can stop before Stage B (if the plan verifier objects, drop S-STOP and keep the screen as a pure choice); no capacity change or size-bucketed fold bias (the 100-match calibration split holds about 15 large-raise spots at the archive's rate, too few to fit a bias); on failure the architecture stays and the cold-start model drives the rollouts for every name, blend first.
 * **Review record:** plan review 1 REVISE (2026-11-29), two blockers, both reproduced by the main session against the code: (1) no rule for generator match errors: `d2_generate.play_one` returns an error and writes no file, `generate` only counts `n_errors`, and `gp0_model.fit_files` takes the first n existing files after the drop, so one failed match under k 1,200 would pull k at or above 1,200 into the fit set, against "(k under 1,200)" and into the held-out field set, and the "per 1,000 kept matches" denominators were undefined under errors; (2) the Writes bullet left out the external write to the shared archive branch `train-essentials`. Revised: (1) the design call "a log is whole or it is not used", Stage D's Completeness bullet (every k present, one regeneration pass of at most 24 missing k at the same seed and k, a remaining gap D NOT JUDGED or the bp100 fallback), sets selected by k rule alone with exact sizes, denominators over the kept files present, the Completeness tests and plants, the D NOT JUDGED row's causes, one Unverified line; (2) Writes now names the `train-essentials` commits, what each pushes, the read-back check and the rollback. Plan review 2 REVISE (2026-11-29), one blocker: the rate formula assumed a zero count at rate 0, but the unwrapped `heur_102b05e` already makes 91 to 223 large preflop raises per 1,000 matches, so q_pre = 0.05 times 606 over c would give c0 + (c - c0) times 606 over c, under 606 whenever c0 is above 0, with no preflop band to catch it. The cap of two was reached; fixed first-hand by the main session (revision 2): a rate-0 calibration on 9133 gives c0, q = 0.05 (target - c0) / (c - c0) on both streets, c at or below c0 is D NOT JUDGED, the Rates test and plant, the preflop count reported beside 606.
+
+### GP2. Do the hosted limits allow the lookahead, does a safety blend make the cold-start arm x3 hold on the guard cells, and does a fast form keep its gain? (spec, 2026-11-30 11:23 UTC; a measurement, nothing reaches the bot; the roadmap agent after GP1, open calls settled by the main session)
+
+* **Status: spec; plan review next.**
+* **Why:** GP1's row (14.62): per-name nets leave the candidate path; next is the safety blend on x3, then Path A with the cold-start model if it holds. Wayne (2026-11-30) adds three parts: runtime first, property tests, a removal list.
+* **Order:** Stage R (limits and timing), Stage P (where the time goes), then Stage S (blend screen), Stage B (blend read), Stage F (fast form, judged as itself). Parts T (property tests) and X (removal list) are built beside Stage R. No blend match plays before Stage R's record exists.
+* **What it tests:**
+  * **R:** the hosted limits, each with a source, and the x3 lookahead timed under them.
+  * **Blend:** three name-agnostic forms on x3, one per place the model error enters (the gate, the continuation frequencies, the root range). One is chosen on seed 136 and read on seed 137.
+  * **F:** a form about 100 times faster (0.19 to 0.28 s per x3 decision on one gb10-d core, 14.62), read on seed 138 as its own arm.
+* **What this is not:** no expert, no gate class, no switched strategy, no per-name fit, nothing trained against a read cell. The blend is the same code for every name.
+* **Facts checked at writing (local trees, read-only; the main session rechecked the starred ones first-hand):**
+  * x3 minus off, gain pool: +2.1 (14.59, seed 131), +2.9 [+1.3, +4.6] (14.62, seed 135; `ext:ashwing` +5.8, `ext:autodidact_fast` +0.2, bp100 +2.8 [-0.4, +6.0]). Guard cells, 14.59 only: `sticky_overbettor` -4.5 [-8.1, -0.9], `small_ball` -2.7 [-6.2, +0.9], `ext:wolf` +0.7 [-1.0, +2.3]. x3 has never met CARRIES (lower bound at or above +2.0).
+  * x3's most common override on `small_ball` and `sticky_overbettor` is call to fold (14.59).
+  * The x3 arm is `tools/x2r_oracle.py --model x3 --n 32 --z 2.6 --k 4.68` (`gp1` 01c5510)*: root `X3Root.root` (R4, pi over the lambda grid), rollout opponent `X1Bot`, gate `gain > z * se` in `X2rHero.decide`. `Search.n_obs` counts the opponent's actions this match; `rl.search.MIN_OBS` is 10*. `OppModel.predict` without a name is `(m + k_im * p0) / (m.sum() + k_im)`*. `X3Root.root` returns the flat range (`np.ones`) before any opponent action*.
+  * Decision logs (`X2R_LOG`*) carry hand, phase, pot, to_call, stack, policy, play, actions, mean, gain, se, override, secs. They carry no match id, no observation and no policy probabilities.
+  * Limits on record: 0.5 vCPU, 256 MB, 5 s per decision, image under 200 MB, non-root (memory `chipzen-poker-bot`, restore.md section 3). The literature studies assume 1 s (`2026-11-21-hunl-algorithms-frontier/report.md`) and 200 ms (`2026-11-21-adaptive-agent-training/report.md`). Our local server sends `turn_timeout_ms` 5000 in `match_start` and `timeout_ms` 5000 in `turn_request` (`deploy/localmatch.py`)*; those are our copy, not a hosted read.
+  * The SDK `chipzen_bot` 0.7.0 is installed in `~/poker-ai-lab-rl/.venv` and `~/poker-ai-lab-league/.venv` on gb10-d*.
+  * v5's image installs `numpy==2.2.6` (`c1v5-root` `deploy/requirements.txt`), a compiled wheel. `chipzen_bot/Dockerfile` (adapted from the SDK starter) says "Cython IP protection is optional and not used here".
+  * v5 on record at `--cpus 0.5 --memory 256m`: mean 2.1 ms, max 53 ms, peak 99 MB (C1v5 build record). R1 (14.22): x3 at N = 32, 0.25 to 0.43 s mean and 1.0 s max on a box core; N = 128 does not fit 5 s.
+  * Existing harness*: `tools/c1v5_latency.sh` and `tools/c1v5_latency.py` (arm64 container at the limits, 10,000 decisions), `deploy/run_local_match.sh` (amd64, `--cpus 0.5 --memory 256m --user 10001:10001 --read-only --cap-drop ALL`), `tools/r1_timing.sh`, `tools/dec_time.py`.
+  * Student format: `rl/ad0_student.py`* (56 inputs, 256 or 512 wide, 6 actions, the keys `rl.runtime.Policy` reads). 14.39: a 256-wide student kept three teachers' gains.
+  * `hypothesis` is in neither `environment/requirements-rl-venv.txt` nor `requirements-league-venv.txt`*.
+* **Envelope:**
+  * **Owners:** as GP1. The main session builds through one executor and runs the box; the roadmap agent owns the lines and the table; per stage a fresh evidence verifier and a separate omissions reader (2026-11-30 review method); plan review cap 2, build verifier cap 2.
+  * **Branch:** `gp2` from `gp1` 01c5510, archive only. New: `tools/gp2_drive.sh`, `tools/gp2_read.py`, `tools/gp2_latency.py`, `tools/gp2_distill.py`, `tests/test_gp2.py`, `tests/gp2_plants.py`, `tests/test_props.py`, `tests/prop_plants.py`. Edit: `tools/x2r_oracle.py` gets `--blend e|u|r` and, under an env flag, the observation, mask and action index in the decision log. Without the flag and the env var, rows and decision logs equal 01c5510 byte for byte. No script a live run executes is replaced.
+  * **Box:** gb10-d only, dir `~/gp2-run`, cores 0 to 17, GP1's capacity rules (16 GiB to start, at least 8 workers, bp100 at most 3 workers and alone in its queue, a swap rise over 1 GiB stops the stage). Fits under `flock /tmp/gpu-job.lock`. gb10-c is the control seat only (Wayne 2026-11-30). Timings are labelled as from a shared device.
+  * **Writes:** branch `gp2` (archive only); `~/gp2-run`; registry lines 136 to 138 as `GP2 read`; `train-essentials` (archive remote only), one add-only commit per stage read under `gp2/`, hashes read back, as GP1. One external read: chipzen.ai/rules, once, in Wayne's signed-in ego-browser on the PC, by the PC session, stopped on a first 429. No upload, swap or deletion.
+* **Seeds:** 136 the screen, 137 the read, 138 the fast form's read. Smokes, timing and distillation data on 9136, outside the registry. Bootstrap 47.
+* **K, N, Z:** 4.68, 32, 2.6, unchanged.
+* **Budget:** expected 16 box-hours, hard cap 27.5. GPU under 0.2 hours, cap 0.5.
+  * R 1 (cap 2). P 0.5 (cap 1). S 2.8 (cap 4.5). B 8 (cap 14). F 3 (cap 6).
+  * **Smoke before S, B and F:** 20 matches per (cell, arm) through the stage's driver and reader. The scaled estimate, times 1.5 for every run except bp100 and times 2.0 for bp100 runs (14.62: 1.4 to 2.0 times), must be under the stage's cap, or the stage does not start.
+  * **Stops:** as GP1. Past the cap, a crash or an outside stop is NOT JUDGED; an interrupted run is discarded whole; the wait ends on a dead driver as well as on a marker.
+* **Stage R. Limits and timing.**
+  * **R-a, the limits table:** CPU share, memory, time per decision, image size, user, whether compiled code is allowed, whether extra packages install. Each row gets a value, a source and a date. Sources, in order: the SDK package's own text (`chipzen_bot` 0.7.0 in the box venvs: its docs, starter Dockerfile, the `chipzen-sdk validate` rules); the rules page read on the PC, text copied into the stage record. Where sources disagree the smallest limit binds until the rules page is read. T is the time per decision in that table.
+  * **R-b, measured:**
+    * v5's image `holdem-v5-c1v5.tar.gz` (sha256 3758ca7f), three matches through `deploy/run_local_match.sh`: exit code, OOM flag, `PEAK_BYTES`, `COLD_START_S`. QEMU timings are reported, not judged.
+    * `tools/gp2_latency.py` in an arm64 container at `--cpus 0.5 --memory 256m`, one thread, the eight opponents of `tools/c1v5_latency.py`: the x3 lookahead at N = 32 over at least 10,000 lookahead decisions, and plain fb2-900 beside it. Mean, p50, p99, max, peak resident memory.
+  * **R-c, compiled code:** COMPILED-OK needs both: SDK text that allows compiled code, quoted with its path; and a probe image (v5 plus one trivial C extension imported at start, amd64) that passes `chipzen-sdk validate` and one match under `deploy/run_local_match.sh`. Otherwise NUMPY-ONLY. A hosted probe needs an upload and is not raised.
+  * **Lines:** **R-FITS:** lookahead max at most 0.5 T and peak memory at most 0.8 of the memory limit. **R-SLOW:** max over 0.5 T; the needed factor f = max over 0.5 T is recorded. **R-OOM:** memory over the line or an OOM kill. **R NOT JUDGED:** no source for T, or under 10,000 decisions.
+  * **Target (Wayne):** about 100 times faster: mean at most 3 ms and max at most 100 ms at `--cpus 0.5` (v5 measures 2.1 and 53).
+* **Stage P. Where the time goes (one core, no judged match).**
+  * `cProfile` of x3 at N = 32, two matches each against `tight_sticky` and `ext:ashwing`, seed 9136, one core: cumulative share by group (`Hand.play`, `features.build`, `Policy.logits`, `X1Bot.decide` with `ranked` and `strength`, `evaluate`, copies).
+  * From the kept x3 decision logs (`~/gp0-run/stageB/dec/x3/`, six cells; `~/gp1-run/stageB/dec/x3/`, three cells): overrides over decisions per cell and street. B_sel = decisions over overrides is the best mean speed-up a perfect skip rule can give. Reported, no line.
+  * Selective search lowers the mean, never the max. Under R-SLOW it cannot be the only route.
+* **Stage S. The blend screen, seed 136.**
+  * **Cells, 600 matches each:** `ext:ashwing` (x3's gain carrier), `small_ball`, `sticky_overbettor`.
+  * **Arms:** off; `x3`; three blends, each x3 plus one change:
+    * `x3e`, evidence at the gate: no override while `Search.n_obs` is under 10 (`rl.search.MIN_OBS`, X2s's blend). Rollouts still run and are logged.
+    * `x3u`, frequency uncertainty: each rollout's `X1Bot` predicts from one draw of Dirichlet(m + k_im * p0) per context bucket, held for that rollout, seeded from the rollout's opponent seed, the same for every candidate. Root range and Z unchanged; the paired standard error then carries model variance.
+    * `x3r`, range uncertainty: rollouts 0 to 15 draw the opponent's cards from R4, rollouts 16 to 31 from the flat range over live combos, and each `X1Bot` starts from its own half's range. Override only when the pooled gain exceeds Z standard errors and the mean gain is above 0 in each half.
+  * **Choice:** of the three blends, the highest point estimate of arm minus off pooled over the three cells, equal weight; a tie takes the order e, r, u. Chosen on seed 136 only. Call it `xb`.
+  * **S-STOP:** `xb`'s pooled 95% upper bound is below 0.
+  * **S NOT JUDGED:** cap, crash, a run short of 600, a failed row check.
+  * Reported: each blend minus x3, paired; overrides by kind (call to fold named), share of overrides ending all-in, hands per win, seconds per decision.
+* **Stage B. The read, seed 137.**
+  * **Cells, 1,000 matches each:** gain `ext:ashwing`, `ext:autodidact_fast`, bp100; guard `ext:wolf`, `small_ball`, `sticky_overbettor` (guard cells up from 600: they cost 0.1 to 0.16 h per 600 and the bar sits on them).
+  * **Arms:** off, `x3`, `xb`, on all six. No oracle arm, no fitted arm.
+  * **Lines, 95% paired intervals, pools equal weight:**
+    * **GUARD HOLDS:** no guard cell whose `xb` minus off has its upper bound below 0, and the guard pool's lower bound is at or above -2.0.
+    * **GAIN KEPT:** `xb` minus off on the gain pool, lower bound above 0 and point estimate at or above +2.0.
+    * **PASS:** both.
+    * **X3 GUARD FAIL (x3's own re-read):** any guard cell whose x3 minus off has its upper bound below 0.
+  * Reported: CARRIES by GP0's literal (lower bound at or above +2.0) for `xb` and x3; `xb` minus x3 per pool; x3 on `sticky_overbettor` pooled over seeds 131 and 137; overrides by kind, all-in share, hands per win, seconds per decision.
+* **Stage F. The fast form, seed 138 (runs only on PASS).**
+  * **Route by Stage R and P:** R-FITS: selective search first when B_sel is at least 10, else distillation. R-SLOW or R-OOM: distillation. A compiled rollout core only with COMPILED-OK, and then in its own spec.
+  * **Selective, `xs`:** `xb` with a skip rule fixed from seed 9136 logs only; where it searches it plays `xb`'s action on the same state and rng.
+  * **Distilled, `xd`:** `tools/gp2_distill.py`. The teacher `xb` plays 4,000 matches on seed 9136 against the rule and baseline bots of `holdem.opponents` except `small_ball`, `small_ball_b` and `sticky_overbettor`; no `ext:` bot and no bp100. Rows: the `build` observation, the mask, the action index played. Fit: `rl/ad0_student.py` width 256, cross-entropy on the played action, 10% of matches held out by match id, at most 30 epochs, best held-out epoch. Plays as `RLBot` with the student file, so the runtime path is the deployed one.
+  * **Cells and arms:** Stage B's six cells, 1,000 each; off and the fast form. `xb` is not rerun.
+  * **Lines:** **FAST-PASS:** GUARD HOLDS and GAIN KEPT for the fast form minus off on seed 138, and its max per decision at `--cpus 0.5` at most 0.5 T. Agreement with the teacher is reported and judges nothing.
+  * Reported: mean and max against the 3 ms and 100 ms target; the speed-up over `xb`.
+* **Outcome table:**
+
+  | Stage R | Stage S | Stage B | Stage F | next |
+  |---|---|---|---|---|
+  | any judged | chosen | PASS | FAST-PASS | Path A cold, its own spec: the fast form as the candidate, K from the estimated edge, the deploy gate |
+  | R-FITS | chosen | PASS | not FAST-PASS | Path A cold with the Python lookahead `xb` at N = 32 as the candidate; the 100x target stays open and is reported |
+  | R-SLOW or R-OOM | chosen | PASS | not FAST-PASS | no candidate; returned to the roadmap agent with f and the fast form's read |
+  | any | chosen | GUARD HOLDS, not GAIN KEPT | not run | the blend gated the gain away: the cold lookahead at N = 32 has no candidate; the order is re-read (Path B's transfer test is the next ranked item) |
+  | any | chosen | GAIN KEPT, not GUARD HOLDS | not run | one more blend slice, the predictive-support form (G0b's open-set test, threshold from the archive); no Path A until it holds |
+  | any | chosen | neither | not run | the cold lookahead leaves the candidate path at N = 32; Path B, its transfer test first |
+  | any | S-STOP | not run | not run | the same row as the line above |
+  | R NOT JUDGED | | not run | not run | returned; no blend match plays without the limits record |
+  | any | S NOT JUDGED, or B or F NOT JUDGED | | | returned to the roadmap agent; no path is taken |
+
+  The architecture stands on every row. X3 GUARD FAIL is a note on any row: with it, plain x3 is never the candidate.
+* **Capacity and the size-bucketed fold bias (14.62's scope of "closed"):** neither returns in GP2. Both stay untested and are recorded so. They return only as one later slice, after a cold-start candidate has passed its gate and only if oracle minus that candidate on the rule cells still has its lower bound above +2.0. That slice starts offline on GP1's archived Stage D logs: the over-3-pot fold error on the held-out field set must fall under +3.0 points (`gd` read +5.3, 14.60) before any play.
+* **Part T. Property tests (`tests/test_props.py`; randomized counterexample search, no proofs).**
+  * **Method:** each property is a generator of random inputs plus an assertion, written with seeded numpy generators (no new package; open call 4); 200 examples per property in the suite, fixed seeds; one search run of 20,000 examples per property on leftover cores, cap 1 box-hour; a failing example's seed is printed and kept as a regression case. `tests/prop_plants.py` reverts each listed bug; a property counts only if its named assertion kills its plant.
+  * **Engine (`holdem/engine.py`):**
+    1. Chip conservation: after every hand and match the stacks sum to twice the starting stack; an uncalled bet returns. Source: the owner module; `test_random_bots_random_seeds_conserve_chips`.
+    2. Legal actions: every accepted action is in `valid_actions` with its amount inside min_raise to max_raise; when min_raise exceeds max_raise the only raise is the shove at max_raise; no `all_in` type on the wire. Source: `chipzen_bot/README.md`; `test_min_raise_above_max_raise_only_shove`.
+    3. Blind schedule: `blinds_for_hand` equals `SCHEDULE` ((20, 100) to (140, 800)) and `FINAL_BB` 1000, never falls with the hand number. Source: 4deda52, 41b7257.
+    4. Short blinds: a big blind posted at or under the small blind skips the action; over it prompts the difference; X1 sees the level's big blind. Source: 4deda52, e6b27b8.
+    5. Seat symmetry: seats, dealer and hole cards swapped with the same seeds gives the mirrored stacks; `run_arena` rows come in complete (seed, hero_seat) pairs.
+    6. A match ends exactly when a stack is 0, and `won` agrees with the stacks. Source: 14.59's verifier check.
+  * **Determinism:**
+    7. Same bots and seed give byte-identical rows and decision logs, for rule bots, `ext:` bots (30cfa1a) and `model:` or `policy:` opponents (acb29e9).
+    8. A rollout leaves the match untouched, and a logging hook or counter never changes play. Source: `test_rollouts_rebuild_the_real_spot_and_leak_nothing`; memory `play-time-override-ab`.
+    9. Every bot under test (fb2-900 `RLBot`, x3, each blend arm, the student) finishes random matches against random legal opponents with no `IllegalAction`.
+  * **Model and procedure:**
+    10. Hand-start stacks come from the previous `round_result`, never the post-blind `round_start`. Source: memory `chipzen-live-stack-fields`.
+    11. `classify`: total, class 0 to 4, a raise that only matches is a call, a larger raise never gets a lower class. Owner `rl/oppmodel.py`.
+    12. `OppModel.predict` is a probability vector for any counts; observing a class never lowers its probability in that bucket. Owner `rl/oppmodel.py`.
+    13. Ranges: weights never negative; no scenario draws a combo that shares a card with the hero or the board; `strength` gives -1 to such a combo. Owner `rl/search.py`.
+    14. `win_prob`: 0 at 0, 1 at T, rising in x, concave for k above 0, the chip share as k goes to 0. Owner `rl/search.py`; 14.16.
+    15. EVs: no EV counts chips the opponent does not hold; a raise's EV pays the call. Source: 2bcedd8 (14.16), the X2s review note on the phantom `(1 - f) q' c`.
+    16. The gate: N = 1 plays the policy byte for byte; a higher Z never adds an override on the same rollouts; a blend arm on the same state and rng plays x3's action or the policy's.
+    17. The all-in answer changes only all-in decisions. Source: 65ef2b7 (S0); `tests/test_allin.py`.
+  * **Data and readers:**
+    18. Match sets by k rule are disjoint and exact in size, and a missing k raises and is never filled from another k. Source: GP1 plan review 1; `gp0_model`, `gp1_read`.
+    19. The rate formula reproduces its target under any linear count with c0 under c. Source: GP1 plan review 2.
+    20. Verdicts are monotone: raising every paired difference of an arm never turns a pass into a fail; a missing row, record or seed line is NOT JUDGED, never a pass. Source: 1564a53, c2c9b46; memory `absent-record-not-zero`.
+    21. The outcome table gives exactly one row for every input combination, GP2's table included.
+    22. Paired intervals: unchanged by row order, sign flips when the arms swap, a pool is the equal-weight mean.
+    23. The smoke estimate refuses at or over the cap and never falls when the elapsed time rises.
+    24. A student file loads to the arrays saved; any other shape is refused. Owner `rl/ad0_student.py`.
+  * **Old lines:** 25. Regret matching returns a distribution, CFR+ regrets never go negative, exploitability is never negative. Source: d5c42dd, 2969367.
+  * **Left out, with reasons:** 2f5bd8c (atomic parameter file, a concurrency fault a generator does not reach); 14.35 (the last-minibatch log in `rl/train.py`; its fix is not confirmed, so no plant yet).
+* **Part X. Removal list (nothing is removed without Wayne's yes; the archive keeps every branch).**
+  * **Rule:** a file leaves only if nothing in the live closure imports or runs it. Live closure, read from the imports: `tools/x2r_oracle.py`, `x2s_ablate.py`, `x3_range.py`, `gp0_read.py`, `gp0_model.py`, `gp1_read.py`, `gp1_drive.sh`, `d2_generate.py`, `d2_clone.py`, `d2_strength.py`, `g1_extract.py`, `g1_2a_extract.py`, `g1_fit.py`, `g1_tune.py`, `style_map.py`, `oppmodel_fit.py`, `rl/eval_arena.py`, `rl/field_bots`, `league/replays.py`, `holdem/`, `chipzen_bot/` (the `heur_102b05e` hero and `nlhe`), `deploy/`, and v5's gate tools (`c1v5_*`, `g0b_*`) while v5 is entered (Season 17 entry since 2026-11-30).
+
+  | item (tree `gp1` unless named) | why | what depends on it |
+  |---|---|---|
+  | `rl/models/spec_*.npz` (13 files, 4.3 MB), `rl/specialists.py` | the portfolio track before fb1 and fb2; no slice since | `tests/test_rl_runtime.py` (one parametrized case) |
+  | `rl/models/heur1.npz` | no reference anywhere in the tree | nothing |
+  | `rl/models/fb1_it000900.npz`, `rl/bot_fb1_900.py` | v2's weights; v2 was deleted from the account 2026-11-27 | nothing |
+  | `rl/bot_fb2_900.py` | a wrapper nothing imports (the weights file stays) | nothing |
+  | `rl/models/h4_it000900.npz`, `rl/bot_heur900.py` | pre-fb checkpoint | `bpopp/scripts/run_matches.sh` |
+  | `rl/models/h4_it000300.npz`, `rl/bot_heur.py` | pre-fb checkpoint | `rl/eval_arena.py`, `bpopp/scripts/run_matches.sh`, `tools/rl_selfplay.sh`, `field_measure.sh`, `sp_watch.sh`; leaves only with them |
+  | `rl/matchvalue.py`, `rl/models/match_value.npz` | nothing imports the module | nothing |
+  | `rl/adapt_report.py`, `rl/latency.py` | nothing imports them; latency is superseded by `tools/c1v5_latency.py` | nothing |
+  | `rl/show_eval.py`, `rl/export.py` | used only by the specialist scripts | `tools/rl_specialists.sh`, `tools/sp_watch.sh` |
+  | 13 run scripts no file references: `autodidact_audit.py`, `fb_deploy.sh`, `fb_train_smoke.sh`, `field_measure.sh`, `g0_posthoc_g80.sh`, `rl_ablate_exploiter.sh`, `x2m_ablate.sh`, `x2m_confirm.sh`, `x2m_run.sh`, `x3b_run.sh`, `x3_run.sh`, `x4_run.sh`, `x4_sweep_run.sh` | one-off runners of finished slices | the experiment entries cite them by name; the archive keeps them |
+  | Superseded slices, tools with their tests and plant runners: `v5a_*`, `v5b_*`, `g0_*`, `ad0_*`, `ad1_*`, `b1_*`, `a0_*`; `rl/models/ad0_prior.npz`, `sdk_prior.npz` | failed or dropped (14.36, 14.39, 14.42, 14.46, 14.47); the expert line stopped 2026-11-27 | each other and `rl/eval_arena.py` (`--profiles`, `ad0_student`); the executor computes the closure before any yes is asked |
+  | Timing tools `tools/g0_dectime.py`, `v5b_dectime.py`, `scripts/holdem_latency.py` | three of six timing tools; `gp2_latency.py` and `c1v5_latency.py` cover them | their slices' drivers (in the row above) |
+  | `tools/gp0_drive.sh` | `gp1_drive.sh` is its copy, adapted (its own header) | GP0's restart line in restore.md; goes only when no GP0 rerun is wanted |
+  | `holdem-chipzen`: root `HANDOFF.md` | describes the heuristic bot; `docs/HANDOFF.md` is the live one | nothing |
+  | Local worktrees `poker-ai-lab-v6`, `-v6-rl`, `-v6-root`, `-gp0` | V6b parked, GP0 done; the branches stay on the archive | nothing running |
+  | gb10-d dirs `~/gp1-build`, `~/v6-old`, `~/b1-build` | named deletable or stale in HANDOFF | not rechecked on the box |
+
+  * **Looks dead, is not:** `rl/bot_distill.py` and `rl/models/distill1.npz` (`deploy/Dockerfile` copies both), `rl/models/best.npz` (`rl.runtime.DEFAULT_MODEL`), `rl/models/oppmodel_fitpart.npz` (`tools/x3_range.py`), `rl/clones.py` (`tests/test_rl_clones.py`), `tools/*_plants.py` (the runners of `tests/*_plants.py`, not copies).
+  * **Not ours to cut:** `cfr/`, `collusion/`, `reports/`, `results/`, `scripts/` (the Kuhn and Leduc project, in CI).
+  * **Account:** v3 is the bot to give up at the next upload; that is Wayne's yes then.
+* **Tests and plants (`tests/test_gp2.py`, `tests/gp2_plants.py`; a kill counts only when the named assertion fails on the planted path):**
+  * Blend arms: without `--blend`, rows and logs equal 01c5510 on a seeded cell (plant: a draw added to the x3 path). `x3e`: no override at `n_obs` 9, allowed at 10 (plant: 11; plant: hands counted in place of actions). `x3u`: the draw's mean over many rollouts is `predict`'s value; one draw per rollout and bucket; the same draw for every candidate (plants: per-candidate draws; k_im of 1). `x3r`: exactly 16 and 16 (plant: 24 and 8); a pooled pass with one half's mean at or under 0 is no override (plant: the half test dropped); the flat half's `X1Bot` starts flat (plant: starts from R4).
+  * Choice: the tie order e, r, u; x3 is never chosen (plant: x3 in the candidate set); S-STOP at an upper bound of exactly 0.
+  * Lines: -2.0, 0 and +2.0 driven from both sides; GAIN KEPT needs both parts (plants: the point test dropped; the lower-bound test dropped); GUARD HOLDS needs both parts; 1,000 per cell (plant: a 999-match cell judged); the table enumerated over every input combination, one row each.
+  * Stage R: the lines at 0.5 T and 0.8 of memory from both sides; no T, no verdict (plant: a default of 5000); under 10,000 decisions is NOT JUDGED; COMPILED-OK needs both proofs (plant: the SDK text alone).
+  * Stage F: the data set holds no read cell (plants: `sticky_overbettor` added; an `ext:` bot added); held out by match id (plant: by row); the label is the played action (plant: the policy's action); FAST-PASS reads the fast form's own rows (plant: `xb`'s rows).
+  * Driver: Stage S refuses without Stage R's record; B without a choice; F without a PASS; the smoke factor is 2.0 on bp100 runs and 1.5 elsewhere (plant: 1.5 everywhere); caps 2, 1, 4.5, 14, 6 from the reader's pinned table; one override-count record per judged run, an absent record fails closed.
+* **Non-goals:** no per-name fit, capacity change or fold bias; no K, N or Z screen; no oracle or fitted arm; no archive-name work; no compiled extension in this slice; no upload, swap or deletion; no request to chipzen.ai from a box.
+* **Fallbacks fixed now:** bp100 as GP1 (dropped after two fix rounds, the gain pool is then the two `ext:` cells). If the rules page cannot be read, T is the smallest limit any source states and the record says so.
+* **Unverified at writing:**
+  * Every hosted limit. Our 5 s has no source beyond the registration notes.
+  * The SDK's text on compiled code; only our Dockerfile's comment was read.
+  * That the x3 decision logs of 14.59 and 14.62 are still on gb10-d; the stage archives hold rows and records, not `dec/`.
+  * The live registry's tail. 14.62 used 135; the copy in `environment/seed_registry.txt` ends at 120.
+  * k_im in `rl/models/oppmodel.npz` (14.24 says 8); the file was not opened.
+  * The blend arms' cost per decision, and whether 16 rollouts per half in `x3r` are too few (N = 8 lost 12 points, 14.22).
+  * Whether a 56-input student can carry a procedure that reads X1's bucket counts and the showdown posterior; its inputs hold only the tracker's counts.
+  * Stage walls: scaled from 14.59 and 14.62; guard cells at 1,000 are scaled from 600.
+  * Whether an arm64 container on gb10-d times like the hosted amd64 share; R1 found a box core equal to the PC's core, nothing compares either to the host.
+* **Open calls, settled by the main session (2026-11-30):**
+  1. **The row is followed.** The roadmap agent's doubt stays recorded: x3's gain (+2.1, +2.9) is on cells of 2 to 4% of seats, against about +10 for the true model on the rule cells; the model stays the larger lever and GP1 closed one recipe only.
+  2. **The looser pass bar stands.** GAIN KEPT (lower bound above 0, point at or above +2.0) replaces GP0's CARRIES as the line; CARRIES is reported. Reason: x3 never met CARRIES, so that line would decide a fail before the run.
+  3. **"Runtime first" = R and P before any blend match; F after B,** so the teacher is fixed once. The 100x build before the blend read would redo about 3 box-hours.
+  4. **No `hypothesis` install.** Part T uses seeded numpy generators with the failing seed printed; an install is outside this slice's grant.
+  5. **No hosted compiled probe.** It costs an upload and a bot slot; not raised unless distillation and selective search both miss.
+  6. **Guard cells at 1,000 and no oracle arm in B:** accepted.
+  7. **`x3r` 16 and 16:** plan review may move it to 32 and 32 at twice the cost.
+  8. **Doc drift:** the roadmap header now records v5 as the Season 17 entry. `environment/seed_registry.txt` ending at 120 is a stale copy; the build refreshes it from the box.
+  9. **"Main line"** = the `gp1` tree, `holdem-chipzen` and the local worktrees; `c1v5-root` is out of the sweep while v5 is entered.
+  10. **One spec;** plan review may cut it into GP2a (R, P, T, X) and GP2b (S, B, F).
 
 ### V6b. v6 without T1: experts only where we hold real code or our own judge cell (spec, 2026-11-27; the roadmap agent after 14.56; revision 1 after plan review 1)
 
