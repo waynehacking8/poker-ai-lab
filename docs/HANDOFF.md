@@ -1,33 +1,17 @@
 # HANDOFF: poker-ai-lab, the long-term strongest Chipzen HUNL bot
 
-Updated 2026-11-30 13:25 UTC. This file is the working memory across sessions and compactions. Read "Now" first, then
+Updated 2026-11-30 13:29 UTC. This file is the working memory across sessions and compactions. Read "Now" first, then
 the roadmap's "Where we are" (branch `research`, `docs/research/roadmap.md`). History: `docs/handoff-log-2026-11-30.md`
 (G0 to GP1, Season 16), `docs/handoff-log-2026-11-24.md` (X1 to D2a). Key points only (Wayne 2026-11-30).
 
-## Now (2026-11-30 13:25 UTC)
+## Now (2026-11-30 13:29 UTC)
 
 * **Nothing runs** on gb10-c or gb10-d. No agent, driver or wait loop is live.
 * **GP1 done** (14.60 to 14.62, every stage reviewed and CONFIRMED). Outcome row: per-name fitted nets leave the
   candidate path (closed at 1,000 matches); next is the safety blend on the cold-start arm x3.
-* **GP2 spec written, not started** (roadmap "### GP2.", research 96be7ca). Wayne 2026-11-30: start it in a new
-  session. Scope:
-  * Stage R: the hosted limits and x3 timed under them.
-  * Stage P: where the time goes.
-  * Stage S: blend screen, seed 136 (x3e, x3u, x3r).
-  * Stage B: blend read, seed 137.
-  * Stage F: fast form, seed 138, about 100x target, judged as itself.
-  * Part T: property tests (seeded numpy, no install).
-  * Part X: removal list (nothing removed without Wayne's yes).
-  * Budget: 16 box-hours, cap 27.5.
-* **Next steps:**
-  1. GP2 plan review (fresh plan-verifier, cap 2).
-  2. Build on `gp2` from `gp1` 01c5510 (archive only), then build verification (cap 2).
-  3. Stages R, P, S, B, F on gb10-d under `~/gp2-run`, each reviewed before the next.
-  4. A fresh Fable roadmap agent writes the spec GP2's outcome table selects.
-* **Stage R needs one external read:** chipzen.ai/rules is client-rendered and the API returns 403 from gb10-c. Hand
-  Wayne a ready prompt for a Claude session on his PC (ego-browser, signed in). Without it, T is the smallest limit any
-  source states (spec fallback). Sources disagree: our notes say 5 s per decision; the literature studies say 1 s or
-  200 ms.
+* **Research STOPPED by Wayne, 2026-11-30 13:29 UTC,** before GP2's plan review ("I think we should not continue the
+  research"). Do not start GP2 or any new slice unless Wayne asks. Everything is pushed and archived; to resume, read
+  research restore.md section 6 item 8 (GP2 is the spec that would run next, roadmap "### GP2.", never started).
 * **Live:** `poker-ai-lab-v5` is the Season 17 entry (entered 2026-11-30 09:25 UTC, Wayne's yes). Round robin 12-01
   to 12-04, playoffs 12-05 to 12-06. Season 18 (next week) splits fields of 32 or more into Gold and Silver leagues.
   The account holds v5, v4, v3 (all UPLOADED); v3 is the one to give up at the next upload (Wayne's yes then).
