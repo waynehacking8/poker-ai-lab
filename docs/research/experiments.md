@@ -2681,3 +2681,42 @@ GP1 plants on gb10-d.
   `gdwo` sentence). Advisory: the calibration match files are not archived (the spec asks for their records only), and
   the spec's "Preflop the logs hold 91 to 223 per 1,000" disagrees with the verifier's count over GP0's g1000 fitting
   matches (290, 223, 490, 91, 198, 176 by bot), which does not change any GP1 rule.
+
+### 14.61 GP1 Stage S: S PASS, `gd` chosen; it closes g1000's loss (+7.1 over g1000) but only ties the plain base pooled (-0.2 [-2.3, +1.9])
+
+Tool: holdem-x2r `gp1` 01c5510 `tools/gp1_drive.sh S` on gb10-d, seed 134 (`134 GP1 read`), smoke on 9133. 2026-11-30
+00:33:18 to 03:04:40 UTC: smoke 0.18 h (estimate 2.258 h, times 1.5 = 3.387 h, under the cap of 4), run 00:45:01 to 03:04:38
+(2.33 h, rc 0). 16 workers, 89.0 GiB available, swap 0 throughout (shared device; timings from a shared box). Result
+`~/gp1-run/stageS/result.json`; all 17 (cell, arm) runs at 600 of 600 matches.
+
+* **Choice:** `gd` -0.2 against `gdw` -5.2 (pooled arm minus off). Upper bound +1.9, at or above 0: no S-STOP.
+* **CEILING not held:** `gdwo` minus off -6.7 [-9.0, -4.5].
+* Paired differences, match-win points, 95%:
+
+| pair | `ext:autodidact_fast` | `small_ball` | `sticky_overbettor` | pooled |
+|---|---|---|---|---|
+| g1000 - off | -12.3 [-16.8, -7.9] | -2.7 [-6.6, +1.2] | -6.7 [-9.9, -3.4] | -7.2 [-9.5, -5.0] |
+| gd - off | -8.0 [-12.4, -3.6] | +6.7 [+3.0, +10.3] | +0.8 [-1.8, +3.5] | -0.2 [-2.3, +1.9] |
+| gdw - off | -13.5 [-18.0, -9.0] | -2.2 [-6.3, +2.0] | 0.0 [-2.5, +2.5] | -5.2 [-7.4, -3.0] |
+| gdwo - off | -20.3 [-25.1, -15.6] | -0.5 [-4.5, +3.5] | +0.7 [-2.1, +3.4] | -6.7 [-9.0, -4.5] |
+| oracle - off | | +11.8 [+8.3, +15.3] | +4.3 [+1.7, +7.0] | |
+| gd - g1000 (lever D) | +4.3 [-0.3, +8.9] | +9.3 [+5.6, +13.1] | +7.5 [+4.0, +11.0] | +7.1 [+4.8, +9.4] |
+| gdw - gd (lever W) | -5.5 [-10.0, -1.0] | -8.8 [-12.4, -5.2] | -0.8 [-3.5, +1.9] | -5.1 [-7.2, -2.9] |
+| gdwo - gdw | -6.8 [-11.5, -2.2] | +1.7 [-2.0, +5.4] | +0.7 [-1.9, +3.2] | -1.5 [-3.7, +0.7] |
+
+* Play-time fold calibration over 3 pots, predicted minus actual in points (g1000, `gd`, `gdw`, `gdwo`):
+  `ext:autodidact_fast` +12.2, +8.2, +9.3, +11.8; `small_ball` +15.4, +7.7, +14.0, +14.2; `sticky_overbettor` +32.3,
+  +10.0, +9.7, -1.1.
+* Overrides ending all-in (g1000, `gd`, `gdw`, `gdwo`, oracle): `ext:autodidact_fast` 0.54, 0.39, 0.48, 0.54;
+  `small_ball` 0.19, 0.09, 0.17, 0.19, 0.05; `sticky_overbettor` 0.34, 0.23, 0.26, 0.28, 0.24.
+* Seconds per decision: 0.26 to 0.31 for the fitted arms, 0.10 to 0.11 for oracle, 0.007 to 0.014 for off.
+* Reading:
+  * Lever D (logs with overbets) works: +7.1 pooled; fold over-prediction drops on every cell (12.2 to 8.2, 15.4 to
+    7.7, 32.3 to 10.0).
+  * Lever W (stake weights) hurts: -5.1 pooled.
+  * `gd` still loses 8.0 on `ext:autodidact_fast`, which is a Stage B gain cell. CARRIES needs a pooled lower bound of
+    +2.0 on the gain cells, so Stage B is unlikely to read CARRIES (not a line).
+* Archive: `train-essentials` 167444e adds `gp1/gp1-stageS-20261130.tar.xz` (39.7 KB, sha256 6d669abf...74a6; 26 paths:
+  `archive.sha256`, `result.json`, `runs.jsonl`, 17 rows, progress, status, estimate, capacity records, `read.out`) and
+  its `SHA256SUMS` line. Read back from a fresh clone: `sha256sum -c` passes for the line, the extracted tree and
+  `~/gp1-run/stageS` (19 files).
